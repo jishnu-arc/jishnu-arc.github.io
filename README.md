@@ -2,7 +2,7 @@
 
 My portfolio website: a fast, animated showcase of my open-source web tools, calculators and games.
 
-**Live site:** https://jishnu-arc.github.io/animated-portfolio/#projects
+**Live site:** https://jishnu-arc.github.io/
 
 ## What's on the site
 
