@@ -11,6 +11,8 @@ My portfolio website: a fast, animated showcase of my open-source web tools, cal
 - Scroll-reveal animations and a scroll progress bar
 - 3D tilt and spotlight glow on project cards
 - Live mini previews: typing JSON, a progress ring, falling balance bars and an auto-playing snake
+- An automatic "All repositories" section that reads public repos from the GitHub API (edit the `ACC` list to change accounts)
+- A radar-style animated preview, a page loader, ripple-effect buttons, a scroll-to-top button, and a live badge that shows your total public repos and stars
 - Light and dark theme toggle
 - Respects "reduce motion" settings, and works on phones
 
@@ -22,6 +24,7 @@ My portfolio website: a fast, animated showcase of my open-source web tools, cal
 | Card & Bank Calculator | https://jishnu-arc.github.io/bank-card-calculator/ |
 | Home Loan Planner | https://jishnu-arc.github.io/home-loan-planner/ |
 | Retro Pocket Arcade | https://jishnu-arc.github.io/retro-pocket-arcade/ |
+| Log Sentinel | https://jishnu-arc.github.io/log-sentinel/ |
 
 ## Edit the content
 

@@ -106,12 +106,44 @@ footer{padding:36px 0 50px;border-top:1px solid var(--line);color:var(--mute);fo
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
 .js .rv.in{opacity:1;transform:none}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.repo{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);transition:transform .25s,border-color .25s}
+.repo:hover{transform:translateY(-5px);border-color:rgba(139,107,255,.55)}
+.repo h3{margin:0;font-size:18px;word-break:break-word}.repo p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px;align-items:center}
+.lang:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lc,var(--a));margin-right:6px}
+.sk{height:170px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(90deg,var(--panel),rgba(139,107,255,.16),var(--panel));background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.msg{grid-column:1/-1;color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:16px}.msg a{color:var(--b);font-weight:700}
+@media(max-width:900px){.rgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.rgrid{grid-template-columns:1fr}}
+
+.radar{width:120px;height:120px}
+.radar .rt{fill:none;stroke:var(--line);stroke-width:1.5}
+.radar .sweep{transform-origin:60px 60px;animation:sweep 3s linear infinite}
+.radar .sweep path{fill:var(--b);opacity:.28}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.radar .blip{fill:var(--c);animation:blip 3s linear infinite;animation-delay:var(--bd)}
+@keyframes blip{0%,92%,100%{opacity:0}2%,8%{opacity:1}}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(3.2);opacity:0}}
+.btn,.ib{position:relative;overflow:hidden}
+#top-btn{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(109,74,255,.4);opacity:0;pointer-events:none;transform:translateY(14px) scale(.8);transition:opacity .3s,transform .3s;z-index:40}
+#top-btn.show{opacity:1;pointer-events:auto;transform:none}
+.live-badge{position:fixed;left:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:13px;color:var(--mute);box-shadow:var(--shadow);opacity:0;animation:fadeIn .6s .9s forwards}
+.live-badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:ping 2s infinite;flex:none}
+@keyframes fadeIn{to{opacity:1}}
+.loader{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+.loader.hide{opacity:0;visibility:hidden}
+.loader svg{width:52px;height:52px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.links a.l{display:none}section{padding:72px 0}#glow{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.code span{opacity:1}.ring .v{stroke-dasharray:150 214}.bars i{transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loader{display:none}.js .rv{opacity:1;transform:none}.code span{opacity:1}.ring .v{stroke-dasharray:150 214}.bars i{transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><svg viewBox="0 0 50 50" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d4aff"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><circle cx="25" cy="25" r="20" stroke-dasharray="90 40"/></svg></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="glow" aria-hidden="true"></div><div id="bar" aria-hidden="true"></div>
@@ -119,7 +151,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <header class="nav"><div class="wrap">
  <a class="logo" href="#top" aria-label="jishnu-arc home"><b>&lt;/&gt;</b>jishnu-arc</a>
  <nav class="links" aria-label="Main">
-  <a class="l" href="#projects">Projects</a><a class="l" href="#why">Why it's different</a><a class="l" href="#roadmap">Roadmap</a>
+  <a class="l" href="#projects">Projects</a><a class="l" href="#repos">Repos</a><a class="l" href="#why">Why it's different</a><a class="l" href="#roadmap">Roadmap</a>
   <button class="ib" id="th" aria-label="Switch light and dark theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <a class="btn sm" href="https://github.com/jishnu-arc" target="_blank" rel="noopener">GitHub ↗</a>
  </nav>
@@ -148,6 +180,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <noscript><p>Enable JavaScript to see the projects, or visit <a href="https://github.com/jishnu-arc">github.com/jishnu-arc</a>.</p></noscript>
 </div></section>
 
+<section id="repos"><div class="wrap">
+ <div class="eyebrow rv">All repositories</div><h2 class="rv">Fresh from GitHub</h2>
+ <p class="sub rv">This list updates by itself. Every new public repo I create shows up here, newest first.</p>
+ <div class="rgrid" id="rgrid" aria-live="polite"></div>
+</div></section>
+
 <section id="why"><div class="wrap">
  <div class="eyebrow rv">Why it's different</div><h2 class="rv">Built for people, not for data</h2>
  <p class="sub rv">No accounts, no ads, no analytics. Just tools that do their job and get out of the way.</p>
@@ -167,6 +205,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></div></section>
 </main>
 
+<div class="live-badge" id="lb"><i></i><span id="lbText">Loading live stats…</span></div>
+<button id="top-btn" aria-label="Scroll to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <footer><div class="wrap"><span>© 2026 jishnu-arc · MIT licensed</span><span>Plain HTML, CSS and JavaScript. No tracking.</span></div></footer>
 
 <script>
@@ -175,12 +215,14 @@ const P=[
 {k:"toolbox",t:"Developer Toolbox",d:"JSON formatter, Base64, regex tester, hashes, UUIDs and more in one fast page.",tags:["JavaScript","PWA","Web Crypto"],live:"https://jmexe12.github.io/dev-toolbox/",repo:"https://github.com/jmexe12/dev-toolbox"},
 {k:"bank",t:"Card & Bank Calculator",d:"See what the credit card minimum due really costs. Plus EMI, FD, RD and SIP.",tags:["Finance","Charts","Dark mode"],live:"https://jishnu-arc.github.io/bank-card-calculator/",repo:"https://github.com/jishnu-arc/bank-card-calculator"},
 {k:"loan",t:"Home Loan Planner",d:"Find out how much prepaying saves, what you can borrow and what a lower rate is worth.",tags:["Finance","Planner","Offline"],live:"https://jishnu-arc.github.io/home-loan-planner/",repo:"https://github.com/jishnu-arc/home-loan-planner"},
-{k:"arcade",t:"Retro Pocket Arcade",d:"Snake, Rapid Roll and Space Impact on a green pocket-phone screen.",tags:["Canvas","Games","Touch + keys"],live:"https://jishnu-arc.github.io/retro-pocket-arcade/",repo:"https://github.com/jishnu-arc/retro-pocket-arcade"}];
+{k:"arcade",t:"Retro Pocket Arcade",d:"Snake, Rapid Roll and Space Impact on a green pocket-phone screen.",tags:["Canvas","Games","Touch + keys"],live:"https://jishnu-arc.github.io/retro-pocket-arcade/",repo:"https://github.com/jishnu-arc/retro-pocket-arcade"},
+{k:"log",t:"Log Sentinel",d:"Detects brute-force logins, credential stuffing and web attack patterns in server logs. Blue-team tool.",tags:["Security","Log analysis","Privacy"],live:"https://jishnu-arc.github.io/log-sentinel/",repo:"https://github.com/jishnu-arc/log-sentinel"}];
 const PV={
 toolbox:()=>`<div class="code"><span style="--d:0">{</span><span style="--d:1">"tool": "json-formatter",</span><span style="--d:2">"offline": true,</span><span style="--d:3">"tracking": false <em></em></span><span style="--d:4">}</span></div>`,
 bank:()=>`<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><circle class="t" cx="50" cy="50" r="34"/><circle class="v" cx="50" cy="50" r="34"/><text x="50" y="57" text-anchor="middle">₹</text></svg>`,
 loan:()=>`<div class="bars" aria-hidden="true">${[100,92,83,73,62,50,36,20].map((h,i)=>`<i style="--h:${h}%;--i:${i}"></i>`).join("")}</div>`,
-arcade:()=>`<canvas class="mini" id="mini" width="220" height="110" aria-hidden="true"></canvas>`};
+arcade:()=>`<canvas class="mini" id="mini" width="220" height="110" aria-hidden="true"></canvas>`,
+log:()=>`<svg class="radar" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="rt"/><circle cx="60" cy="60" r="30" class="rt"/><circle cx="60" cy="60" r="14" class="rt"/><g class="sweep"><path d="M60 60L60 14A46 46 0 0 1 95 78Z"/></g><circle cx="78" cy="40" r="3.5" class="blip" style="--bd:0s"/><circle cx="40" cy="80" r="3.5" class="blip" style="--bd:1.3s"/><circle cx="88" cy="75" r="3.5" class="blip" style="--bd:2.6s"/></svg>`};
 $("grid").innerHTML=P.map((p,i)=>`<article class="card rv" style="--rd:${(i%2)*.1}s"><div class="pv">${PV[p.k]()}</div><div class="cb"><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join("")}</div><div class="acts"><a class="btn sm" href="${p.live}" target="_blank" rel="noopener">Live demo ↗</a><a class="btn sm ghost" href="${p.repo}" target="_blank" rel="noopener">Source</a></div></div></article>`).join("");
 const IC={lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',wifi:'<path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>'};
 $("tiles").innerHTML=[["lock","Private by design","Everything runs on your device. Nothing is uploaded."],["wifi","Works offline","Open it once and it keeps working without internet."],["dl","Installable","Add it to your home screen and use it like an app."],["code","No build, no bloat","Plain HTML, CSS and JavaScript. Easy to read and fork."]].map((t,i)=>`<div class="tile rv" style="--rd:${i*.08}s"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[t[0]]}</svg><h3>${t[1]}</h3><p>${t[2]}</p></div>`).join("");
@@ -220,6 +262,39 @@ size();addEventListener("resize",size);if(!RM)frame();
 (function(){const c=$("mini");if(!c)return;const x=c.getContext("2d"),cols=22,rows=11,L=[];for(let i=1;i<=20;i++)L.push([i,1]);for(let j=2;j<=9;j++)L.push([20,j]);for(let i=19;i>=2;i--)L.push([i,9]);for(let j=8;j>=2;j--)L.push([2,j]);
  let t=0;function d(){x.fillStyle="#0b1410";x.fillRect(0,0,220,110);const n=L.length,f=L[(t+14)%n];x.fillStyle="#f87171";x.fillRect(f[0]*10+2,f[1]*10+2,6,6);for(let k=0;k<9;k++){const s=L[((t-k)%n+n)%n];x.fillStyle=k?"#a3e635":"#d9f99d";x.fillRect(s[0]*10+1,s[1]*10+1,8,8)}t++}
  d();if(!RM)setInterval(d,110)})();
+
+/* automatic repo list from the GitHub API */
+const ACC=["jishnu-arc","jmexe12"],LC={JavaScript:"#f1e05a",HTML:"#e34c26",CSS:"#563d7c",Python:"#3572A5",TypeScript:"#3178c6",Java:"#b07219",Shell:"#89e051"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function loadRepos(){const box=$("rgrid");box.innerHTML='<div class="sk"></div>'.repeat(3);
+ try{let all=null;try{const o=JSON.parse(sessionStorage.getItem("rp")||"null");if(o&&Date.now()-o.t<6e5)all=o.d}catch(e){}
+  if(!all){const res=await Promise.all(ACC.map(u=>fetch("https://api.github.com/users/"+u+"/repos?per_page=100&sort=pushed").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));all=res.flat();try{sessionStorage.setItem("rp",JSON.stringify({t:Date.now(),d:all}))}catch(e){}}
+  const feat=new Set(P.map(p=>p.repo.toLowerCase()));
+  const list=all.filter(r=>!r.fork&&!r.archived&&!/\.github\.io$/i.test(r.name)&&!feat.has(String(r.html_url).toLowerCase())).sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at));
+  box.innerHTML=list.length?list.map((r,i)=>{const home=/^https?:\/\//.test(r.homepage||"")?r.homepage:(r.has_pages?"https://"+r.owner.login+".github.io/"+r.name+"/":"");
+   const when=new Date(r.pushed_at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+   return `<article class="repo" style="--rd:${(i%3)*.08}s"><h3>${esc(r.name)}</h3><p>${esc(r.description)||"No description yet."}</p><div class="tags">${(r.topics||[]).slice(0,4).map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="meta">${r.language?`<span class="lang" style="--lc:${LC[r.language]||"var(--a)"}">${esc(r.language)}</span>`:""}<span>★ ${+r.stargazers_count||0}</span><span>Updated ${when}</span></div><div class="acts">${home?`<a class="btn sm" href="${esc(home)}" target="_blank" rel="noopener">Live ↗</a>`:""}<a class="btn sm ghost" href="${esc(r.html_url)}" target="_blank" rel="noopener">Source</a></div></article>`}).join(""):'<div class="msg">No other public repositories yet. New ones will appear here automatically.</div>';
+  box.querySelectorAll(".repo").forEach(el=>{el.classList.add("rv");io.observe(el)})
+ }catch(e){box.innerHTML='<div class="msg">Could not load repositories right now. GitHub may be limiting requests. <a href="https://github.com/jishnu-arc?tab=repositories" target="_blank" rel="noopener">See them on GitHub ↗</a></div>'}}
+loadRepos();
+
+/* loader */
+addEventListener("load",()=>setTimeout(()=>$("loader").classList.add("hide"),350));
+setTimeout(()=>$("loader")&&$("loader").classList.add("hide"),2500);
+
+/* ripple on buttons */
+document.addEventListener("click",e=>{const b=e.target.closest(".btn,.ib");if(!b||RM)return;const r=b.getBoundingClientRect(),d=document.createElement("span");const s=Math.max(r.width,r.height);d.className="ripple";d.style.width=d.style.height=s+"px";d.style.left=(e.clientX-r.left-s/2)+"px";d.style.top=(e.clientY-r.top-s/2)+"px";b.appendChild(d);setTimeout(()=>d.remove(),650)});
+
+/* scroll-to-top */
+const topBtn=$("top-btn");
+addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>700),{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:RM?"auto":"smooth"});
+
+/* live badge: total public repos + stars across both accounts */
+(async()=>{try{let all=null;try{const o=JSON.parse(sessionStorage.getItem("rp")||"null");if(o&&Date.now()-o.t<6e5)all=o.d}catch(e){}
+ if(!all){const res=await Promise.all(ACC.map(u=>fetch("https://api.github.com/users/"+u+"/repos?per_page=100").then(r=>r.ok?r.json():[])));all=res.flat()}
+ const pub=all.filter(r=>!r.fork).length,stars=all.reduce((a,r)=>a+(+r.stargazers_count||0),0);
+ $("lbText").textContent=`${pub} public repos · ${stars} total stars`}catch(e){$("lbText").textContent="jishnu-arc on GitHub"}})();
 </script>
 </body>
 </html>
